@@ -14,8 +14,12 @@ Speed notes (all integer, stdlib only):
 
 import os
 
-INPUT_DIR = "/input"
-OUTPUT_DIR = "/output"
+# The grader mounts the case at /input and collects /output; under the
+# local process driver the same directories arrive via these env vars
+# (MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR), so read them with the
+# container paths as fallback. Either way it is the same directory.
+INPUT_DIR = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
 
 def main():
